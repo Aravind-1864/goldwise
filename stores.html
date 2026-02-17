@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Jewelers - GoldWise</title>
+    <meta name="description"
+        content="Compare gold prices from trusted jewelers near you. Find the best deals on gold jewelry.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .stores-hero {
+            padding: 140px 0 60px;
+            background: var(--bg-secondary);
+            text-align: center;
+        }
+
+        .stores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .store-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            transition: var(--transition-normal);
+        }
+
+        .store-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-gold);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .store-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .store-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .store-location {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .store-rating {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: rgba(255, 193, 7, 0.1);
+            border-radius: 50px;
+        }
+
+        .store-rating i {
+            color: #FFD700;
+            font-size: 0.85rem;
+        }
+
+        .store-rating span {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .store-prices {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+            padding: 16px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+        }
+
+        .store-price-item {
+            text-align: center;
+        }
+
+        .store-price-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .store-price-value {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--gold-400);
+        }
+
+        .store-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .store-tag {
+            padding: 4px 10px;
+            background: var(--bg-secondary);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .store-tag.verified {
+            background: var(--success-bg);
+            color: var(--success);
+        }
+
+        .store-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .store-actions .btn {
+            flex: 1;
+            padding: 12px;
+            font-size: 0.9rem;
+        }
+
+        .filters-bar {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            margin-bottom: 32px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .filter-group label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .filter-group select {
+            padding: 10px 16px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-family: var(--font-primary);
+            min-width: 150px;
+        }
+
+        .filter-group select:focus {
+            outline: none;
+            border-color: var(--gold-400);
+        }
+
+        .search-group {
+            flex: 1;
+        }
+
+        .search-group input {
+            width: 100%;
+            padding: 10px 16px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-family: var(--font-primary);
+        }
+
+        .best-deal {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            padding: 6px 14px;
+            background: var(--gradient-gold);
+            color: #000;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 50px;
+        }
+
+        .store-card.best {
+            position: relative;
+            border-color: var(--gold-500);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-coins"></i>
+                <span>GoldWise</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html#prices" class="nav-link">Live Prices</a></li>
+                <li><a href="index.html#calculator" class="nav-link">Calculator</a></li>
+                <li><a href="index.html#trends" class="nav-link">Trends</a></li>
+                <li><a href="index.html#hallmark" class="nav-link">Hallmark</a></li>
+                <li><a href="stores.html" class="nav-link" style="color: var(--gold-400);">Stores</a></li>
+                <li><a href="loan-calculator.html" class="nav-link">Gold Loan</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html#prices">Live Prices</a>
+        <a href="index.html#calculator">Calculator</a>
+        <a href="index.html#trends">Trends</a>
+        <a href="index.html#hallmark">Hallmark</a>
+        <a href="stores.html">Stores</a>
+        <a href="loan-calculator.html">Gold Loan</a>
+    </div>
+
+    <!-- Hero -->
+    <section class="stores-hero">
+        <div class="container">
+            <span class="section-badge">Compare & Save</span>
+            <h1 class="section-title">Find Trusted Jewelers</h1>
+            <p class="section-subtitle">Compare gold prices from verified jewelers near you and get the best deals</p>
+        </div>
+    </section>
+
+    <!-- Stores Section -->
+    <section style="padding: 0 0 100px;">
+        <div class="container">
+            <div class="filters-bar">
+                <div class="filter-group">
+                    <label>City</label>
+                    <select id="cityFilter">
+                        <option value="all">All Cities</option>
+                        <option value="mumbai">Mumbai</option>
+                        <option value="delhi">Delhi</option>
+                        <option value="bangalore">Bangalore</option>
+                        <option value="chennai">Chennai</option>
+                        <option value="hyderabad">Hyderabad</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Sort By</label>
+                    <select id="sortFilter">
+                        <option value="price">Lowest Price</option>
+                        <option value="rating">Highest Rating</option>
+                        <option value="name">Name A-Z</option>
+                    </select>
+                </div>
+                <div class="filter-group search-group">
+                    <label>Search</label>
+                    <input type="text" placeholder="Search jewelers..." id="searchInput">
+                </div>
+            </div>
+
+            <div class="stores-grid">
+                <!-- Store 1 - Best Deal -->
+                <div class="store-card best">
+                    <div class="best-deal">Best Price</div>
+                    <div class="store-header">
+                        <div>
+                            <h3 class="store-name">Tanishq</h3>
+                            <span class="store-location"><i class="fas fa-map-marker-alt"></i> Mumbai, Andheri
+                                West</span>
+                        </div>
+                        <div class="store-rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.8</span>
+                        </div>
+                    </div>
+                    <div class="store-prices">
+                        <div class="store-price-item">
+                            <div class="store-price-label">24K / gram</div>
+                            <div class="store-price-value">₹7,235</div>
+                        </div>
+                        <div class="store-price-item">
+                            <div class="store-price-label">22K / gram</div>
+                            <div class="store-price-value">₹6,631</div>
+                        </div>
+                        <div class="store-price-item">
+                            <div class="store-price-label">Making</div>
+                            <div class="store-price-value">8-12%</div>
+                        </div>
+                    </div>
+                    <div class="store-tags">
+                        <span class="store-tag verified"><i class="fas fa-check"></i> BIS Certified</span>
+                        <span class="store-tag">Exchange Available</span>
+                        <span class="store-tag">EMI Options</span>
+                    </div>
+                    <div class="store-actions">
+                        <a href="tel:+919876543210" class="btn btn-secondary"><i class="fas fa-phone"></i> Call</a>
+                        <a href="#" class="btn btn-primary"><i class="fas fa-directions"></i> Directions</a>
+                    </div>
+                </div>
+
+                <!-- Store 2 -->
+                <div class="store-card">
+                    <div class="store-header">
+                        <div>
+                            <h3 class="store-name">Kalyan Jewellers</h3>
+                            <span class="store-location"><i class="fas fa-map-marker-alt"></i> Delhi, Connaught
+                                Place</span>
+                        </div>
+                        <div class="store-rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.7</span>
+                        </div>
+                    </div>
+                    <div class="store-prices">
+                        <div class="store-price-item">
+                            <div class="store-price-label">24K / gram</div>
+                            <div class="store-price-value">₹7,248</div>
+                        </div>
+                        <div class="store-price-item">
+                            <div class="store-price-label">22K / gram</div>
+                            <div class="store-price-value">₹6,645</div>
+                        </div>
+                        <div class="store-price-item">
+                            <div class="store-price-label">Making</div>
+                            <div class="store-price-value">10-15%</div>
+                        </div>
+                    </div>
+                    <div class="store-tags">
+                        <span class="store-tag verified"><i class="fas fa-check"></i> BIS Certified</span>
+                        <span class="store-tag">Lifetime Buyback</span>
+                    </div>
+                    <div class="store-actions">
+                        <a href="tel:+919876543211" class="btn btn-secondary"><i class="fas fa-phone"></i> Call</a>
+                        <a href="#" class="btn btn-primary"><i class="fas fa-directions"></i> Directions</a>
+                    </div>
+                </div>
+
+                <!-- Store 3 -->
+                <div class="store-card">
+                    <div class="store-header">
+                        <div>
+                            <h3 class="store-name">Malabar Gold</h3>
+                            <span class="store-location"><i class="fas fa-map-marker-alt"></i> Bangalore, MG Road</span>
+                        </div>
+                        <div class="store-rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.6</span>
+                        </div>
+                    </div>
+                    <div class="store-prices">
+                        <div class="store-price-item">
+                            <div class="store-price-label">24K / gram</div>
+                            <div class="store-price-value">₹7,252</div>
+                        </div>
+                        <div class="store-price-item">
+                            <div class="store-price-label">22K / gram</div>
+                            <div class="store-price-value">₹6,650</div>
+                        </div>
+                        <div class="store-price-item">
+                            <div class="store-price-label">Making</div>
+                            <div class="store-price-value">8-14%</div>
+                        </div>
+                    </div>
+                    <div class="store-tags">
+                        <span class="store-tag verified"><i class="fas fa-check"></i> BIS Certified</span>
+                        <span class="store-tag">Free Insurance</span>
+                    </div>
+                    <div class="store-actions">
+                        <a href="tel:+919876543212" class="btn btn-secondary"><i class="fas fa-phone"></i> Call</a>
+                        <a href="#" class="btn btn-primary"><i class="fas fa-directions"></i> Directions</a>
+                    </div>
+                </div>
+
+                <!-- Store 4 -->
+                <div class="store-card">
+                    <div class="store-header">
+                        <div>
+                            <h3 class="store-name">Joyalukkas</h3>
+                            <span class="store-location"><i class="fas fa-map-marker-alt"></i> Chennai, T Nagar</span>
+                        </div>
+                        <div class="store-rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.5</span>
+                        </div>
+                    </div>
+                    <div class="store-prices">
+                        <div class="store-price-item">
+                            <div class="store-price-label">24K / gram</div>
+                            <div class="store-price-value">₹7,255</div>
+                        </div>
+                        <div class="store-price-item">
+                            <div class="store-price-label">22K / gram</div>
+                            <div class="store-price-value">₹6,652</div>
+                        </div>
+                        <div class="store-price-item">
+                            <div class="store-price-label">Making</div>
+                            <div class="store-price-value">10-16%</div>
+                        </div>
+                    </div>
+                    <div class="store-tags">
+                        <span class="store-tag verified"><i class="fas fa-check"></i> BIS Certified</span>
+                        <span class="store-tag">Gold Savings</span>
+                    </div>
+                    <div class="store-actions">
+                        <a href="tel:+919876543213" class="btn btn-secondary"><i class="fas fa-phone"></i> Call</a>
+                        <a href="#" class="btn btn-primary"><i class="fas fa-directions"></i> Directions</a>
+                    </div>
+                </div>
+
+                <!-- Store 5 -->
+                <div class="store-card">
+                    <div class="store-header">
+                        <div>
+                            <h3 class="store-name">PC Jeweller</h3>
+                            <span class="store-location"><i class="fas fa-map-marker-alt"></i> Hyderabad, Jubilee
+                                Hills</span>
+                        </div>
+                        <div class="store-rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.4</span>
+                        </div>
+                    </div>
+                    <div class="store-prices">
+                        <div class="store-price-item">
+                            <div class="store-price-label">24K / gram</div>
+                            <div class="store-price-value">₹7,260</div>
+                        </div>
+                        <div class="store-price-item">
+                            <div class="store-price-label">22K / gram</div>
+                            <div class="store-price-value">₹6,658</div>
+                        </div>
+                        <div class="store-price-item">
+                            <div class="store-price-label">Making</div>
+                            <div class="store-price-value">12-18%</div>
+                        </div>
+                    </div>
+                    <div class="store-tags">
+                        <span class="store-tag verified"><i class="fas fa-check"></i> BIS Certified</span>
+                        <span class="store-tag">Low Making Charges</span>
+                    </div>
+                    <div class="store-actions">
+                        <a href="tel:+919876543214" class="btn btn-secondary"><i class="fas fa-phone"></i> Call</a>
+                        <a href="#" class="btn btn-primary"><i class="fas fa-directions"></i> Directions</a>
+                    </div>
+                </div>
+
+                <!-- Store 6 -->
+                <div class="store-card">
+                    <div class="store-header">
+                        <div>
+                            <h3 class="store-name">Senco Gold</h3>
+                            <span class="store-location"><i class="fas fa-map-marker-alt"></i> Mumbai, Dadar</span>
+                        </div>
+                        <div class="store-rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.3</span>
+                        </div>
+                    </div>
+                    <div class="store-prices">
+                        <div class="store-price-item">
+                            <div class="store-price-label">24K / gram</div>
+                            <div class="store-price-value">₹7,265</div>
+                        </div>
+                        <div class="store-price-item">
+                            <div class="store-price-label">22K / gram</div>
+                            <div class="store-price-value">₹6,662</div>
+                        </div>
+                        <div class="store-price-item">
+                            <div class="store-price-label">Making</div>
+                            <div class="store-price-value">10-15%</div>
+                        </div>
+                    </div>
+                    <div class="store-tags">
+                        <span class="store-tag verified"><i class="fas fa-check"></i> BIS Certified</span>
+                    </div>
+                    <div class="store-actions">
+                        <a href="tel:+919876543215" class="btn btn-secondary"><i class="fas fa-phone"></i> Call</a>
+                        <a href="#" class="btn btn-primary"><i class="fas fa-directions"></i> Directions</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+                <p>&copy; 2026 GoldWise. Built for National Hackathon.</p>
+                <p class="disclaimer">Prices shown are indicative. Please verify with your local jeweler.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu
+        const menuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('active');
+                const icon = menuBtn.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            });
+
+            // Close menu when clicking a link
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.remove('active');
+                    menuBtn.querySelector('i').classList.add('fa-bars');
+                    menuBtn.querySelector('i').classList.remove('fa-times');
+                });
+            });
+        }
+    </script>
+</body>
+
+</html>
